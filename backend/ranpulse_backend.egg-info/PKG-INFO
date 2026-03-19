@@ -1,0 +1,30 @@
+Metadata-Version: 2.4
+Name: ranpulse-backend
+Version: 0.1.0
+Summary: RANPulse backend platform
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: aiosqlite>=0.21.0
+Requires-Dist: asyncpg>=0.30.0
+Requires-Dist: email-validator>=2.3.0
+Requires-Dist: fastapi>=0.116.1
+Requires-Dist: httpx>=0.28.1
+Requires-Dist: nats-py>=2.7.2
+Requires-Dist: passlib[bcrypt]>=1.7.4
+Requires-Dist: prometheus-fastapi-instrumentator>=7.1.0
+Requires-Dist: pydantic-settings>=2.11.0
+Requires-Dist: PyJWT>=2.10.1
+Requires-Dist: python-json-logger>=3.3.0
+Requires-Dist: python-multipart>=0.0.20
+Requires-Dist: redis>=6.4.0
+Requires-Dist: sqlalchemy[asyncio]>=2.0.43
+Requires-Dist: uvicorn[standard]>=0.35.0
+Provides-Extra: dev
+Requires-Dist: asgi-lifespan>=2.1.0; extra == "dev"
+Requires-Dist: pytest>=8.4.2; extra == "dev"
+Requires-Dist: pytest-asyncio>=1.2.0; extra == "dev"
+Requires-Dist: pytest-cov>=7.0.0; extra == "dev"
+
+# RANPulse Backend
+
+FastAPI control plane, telecom traffic simulator runtime, and realtime metrics API for the RANPulse portfolio project.

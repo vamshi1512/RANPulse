@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" rx="32" fill="#07111C"/>
+  <rect x="40" y="40" width="1120" height="640" rx="28" fill="#0F172A" stroke="#1F2937"/>
+  <rect x="76" y="76" width="250" height="568" rx="24" fill="#08141F" stroke="#193244"/>
+  <rect x="356" y="76" width="768" height="120" rx="24" fill="#0D1726" stroke="#1E2C39"/>
+  <rect x="356" y="224" width="768" height="200" rx="24" fill="#0D1726" stroke="#1E2C39"/>
+  <rect x="356" y="452" width="372" height="160" rx="24" fill="#0D1726" stroke="#1E2C39"/>
+  <rect x="752" y="452" width="372" height="160" rx="24" fill="#0D1726" stroke="#1E2C39"/>
+  <text x="100" y="140" fill="#E2E8F0" font-family="IBM Plex Sans, sans-serif" font-size="28" font-weight="700">RANPulse</text>
+  <text x="100" y="176" fill="#7DD3FC" font-family="IBM Plex Sans, sans-serif" font-size="14">Control Plane Navigation</text>
+  <text x="396" y="136" fill="#E2E8F0" font-family="Sora, sans-serif" font-size="32" font-weight="700">Dashboard Screenshot Placeholder</text>
+  <text x="396" y="170" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="18">Replace with captured operator-console imagery.</text>
+  <text x="396" y="280" fill="#2DD4BF" font-family="IBM Plex Sans, sans-serif" font-size="18">Realtime Throughput and Latency Charts</text>
+  <text x="396" y="510" fill="#F59E0B" font-family="IBM Plex Sans, sans-serif" font-size="18">Regional Healthboard</text>
+  <text x="792" y="510" fill="#FB7185" font-family="IBM Plex Sans, sans-serif" font-size="18">Incidents and Actions</text>
+</svg>

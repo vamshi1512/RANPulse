@@ -1,0 +1,239 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ranpulse
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ranpulse-config
+  namespace: ranpulse
+data:
+  RANPULSE_DATABASE_URL: postgresql+asyncpg://ranpulse:ranpulse@postgres:5432/ranpulse
+  RANPULSE_REDIS_URL: redis://redis:6379/0
+  RANPULSE_NATS_URL: nats://nats:4222
+  RANPULSE_CORS_ORIGINS: '["http://localhost:8080"]'
+  RANPULSE_METRICS_ENABLED: "true"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ranpulse-secret
+  namespace: ranpulse
+type: Opaque
+stringData:
+  RANPULSE_JWT_SECRET: ranpulse-k8s-demo-secret-change-me
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: ranpulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          env:
+            - name: POSTGRES_DB
+              value: ranpulse
+            - name: POSTGRES_USER
+              value: ranpulse
+            - name: POSTGRES_PASSWORD
+              value: ranpulse
+          ports:
+            - containerPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: ranpulse
+spec:
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: ranpulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports:
+            - containerPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: ranpulse
+spec:
+  selector:
+    app: redis
+  ports:
+    - port: 6379
+      targetPort: 6379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nats
+  namespace: ranpulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nats
+  template:
+    metadata:
+      labels:
+        app: nats
+    spec:
+      containers:
+        - name: nats
+          image: nats:2.10-alpine
+          args: ["-js"]
+          ports:
+            - containerPort: 4222
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nats
+  namespace: ranpulse
+spec:
+  selector:
+    app: nats
+  ports:
+    - port: 4222
+      targetPort: 4222
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ranpulse-api
+  namespace: ranpulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ranpulse-api
+  template:
+    metadata:
+      labels:
+        app: ranpulse-api
+    spec:
+      containers:
+        - name: api
+          image: ranpulse-api:local
+          imagePullPolicy: Never
+          command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+          envFrom:
+            - configMapRef:
+                name: ranpulse-config
+            - secretRef:
+                name: ranpulse-secret
+          env:
+            - name: RANPULSE_SEED_ON_START
+              value: "true"
+          ports:
+            - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ranpulse-api
+  namespace: ranpulse
+spec:
+  selector:
+    app: ranpulse-api
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ranpulse-simulator
+  namespace: ranpulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ranpulse-simulator
+  template:
+    metadata:
+      labels:
+        app: ranpulse-simulator
+    spec:
+      containers:
+        - name: simulator
+          image: ranpulse-api:local
+          imagePullPolicy: Never
+          command: ["python", "-m", "app.worker"]
+          envFrom:
+            - configMapRef:
+                name: ranpulse-config
+            - secretRef:
+                name: ranpulse-secret
+          env:
+            - name: RANPULSE_SEED_ON_START
+              value: "false"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ranpulse-frontend
+  namespace: ranpulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ranpulse-frontend
+  template:
+    metadata:
+      labels:
+        app: ranpulse-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ranpulse-frontend:local
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ranpulse-frontend
+  namespace: ranpulse
+spec:
+  selector:
+    app: ranpulse-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: NodePort

@@ -1,0 +1,117 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background: 210 47% 5%;
+    --foreground: 210 25% 93%;
+    --card: 213 37% 10%;
+    --card-foreground: 210 26% 94%;
+    --popover: 213 37% 10%;
+    --popover-foreground: 210 26% 94%;
+    --primary: 171 69% 46%;
+    --primary-foreground: 195 44% 10%;
+    --secondary: 210 23% 15%;
+    --secondary-foreground: 210 24% 92%;
+    --muted: 212 20% 14%;
+    --muted-foreground: 214 15% 67%;
+    --accent: 33 92% 58%;
+    --accent-foreground: 24 100% 10%;
+    --border: 212 22% 20%;
+    --input: 212 20% 16%;
+    --ring: 171 69% 46%;
+    --success: 145 63% 49%;
+    --warning: 33 92% 58%;
+    --danger: 0 76% 61%;
+    --info: 191 91% 52%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  ::selection {
+    background: rgba(20, 184, 166, 0.3);
+    color: white;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-body text-foreground antialiased;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(20, 184, 166, 0.26), transparent 26%),
+      radial-gradient(circle at 82% 14%, rgba(249, 115, 22, 0.12), transparent 20%),
+      radial-gradient(circle at 76% 78%, rgba(14, 165, 233, 0.14), transparent 28%),
+      linear-gradient(180deg, rgba(7, 14, 25, 0.94), rgba(3, 8, 18, 1));
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(130deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0) 35%),
+      radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.08), transparent 55%);
+    opacity: 0.9;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.4);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(100, 116, 139, 0.45);
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .surface-panel {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
+      linear-gradient(180deg, rgba(12, 23, 40, 0.88), rgba(8, 15, 27, 0.92));
+    @apply rounded-[28px] border border-white/10 shadow-panel backdrop-blur-xl;
+  }
+
+  .surface-panel-elevated {
+    background:
+      radial-gradient(circle at top, rgba(20, 184, 166, 0.14), transparent 42%),
+      linear-gradient(180deg, rgba(7, 18, 31, 0.96), rgba(4, 11, 20, 0.96));
+    @apply rounded-[28px] border border-primary/15 shadow-aurora backdrop-blur-xl;
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+
+  .metric-sheen {
+    background:
+      linear-gradient(145deg, rgba(20, 184, 166, 0.14), rgba(14, 165, 233, 0.06)),
+      rgba(15, 23, 42, 0.78);
+  }
+
+  .status-dot {
+    @apply inline-flex h-2.5 w-2.5 rounded-full;
+  }
+}
